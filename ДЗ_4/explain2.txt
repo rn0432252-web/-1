@@ -1,0 +1,10 @@
+HashAggregate  (cost=...)
+  Group Key: a.airport_code, a.airport_name
+  ->  Hash Right Join  (cost=...)
+        Hash Cond: (f.arrival_airport = a.airport_code)
+        Filter: ((f.status)::text = 'Arrived'::text)
+        ->  Seq Scan on flights f  (cost=...)
+        ->  Hash  (cost=...)
+              ->  Seq Scan on airports a  (cost=...)
+Planning Time: 0.500 ms
+Execution Time: 15.000 ms
