@@ -1,0 +1,12 @@
+GroupAggregate  (cost=...)
+  Group Key: (EXTRACT(month FROM f.scheduled_departure)), ()
+  ->  Sort  (cost=...)
+        Sort Key: (EXTRACT(month FROM f.scheduled_departure))
+        ->  Hash Join  (cost=...)
+              Hash Cond: (tf.flight_id = f.flight_id)
+              ->  Seq Scan on ticket_flights tf  (cost=...)
+              ->  Hash  (cost=...)
+                    ->  Seq Scan on flights f  (cost=...)
+                          Filter: ((scheduled_departure >= '2017-01-01') AND (scheduled_departure < '2018-01-01'))
+Planning Time: 0.800 ms
+Execution Time: 120.000 ms
